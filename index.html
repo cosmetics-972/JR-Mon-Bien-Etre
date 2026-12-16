@@ -429,5 +429,13 @@ document.querySelectorAll("[data-goto]").forEach(function(a){
 <p style="margin:0 auto 16px;max-width:640px;font-size:17px;line-height:1.6">Valide d’abord ta commande sur WhatsApp au <strong>0696 058325</strong>, puis paie par carte en toute sécurité avec SumUp en saisissant le total exact. Livraison gratuite à partir de 200 € d’achat 🚚</p>
 <a href="https://pay.sumup.com/r/s/QTV6Y08T" target="_blank" rel="noopener" style="display:inline-block;background:#111;color:#fff;padding:15px 30px;border-radius:999px;text-decoration:none;font-weight:900;font-size:18px">💳 Payer par carte avec SumUp</a>
 </section>
+<script id="jr-pay-produit">
+(function(){var sumup="https://pay.sumup.com/r/s/QTV6Y08T";
+var html='<div class="jr-pay" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 4px 4px"><a href="'+sumup+'" target="_blank" rel="noopener" style="background:#e91e8c;color:#fff;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:13px">💳 Payer SumUp</a><a href="#jr-paiement" style="background:#111;color:#e8c766;border:1px solid #c99700;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:13px">Plusieurs fois dès 200 €</a></div>';
+function add(){var cards=document.querySelectorAll('.jr-card,article,.card,.produit,.product');
+if(cards.length<10){var seen=new Set();document.querySelectorAll('body *').forEach(function(el){if(el.children.length===0&&/€/.test(el.textContent)){var a=el;for(var i=0;i<5&&a.parentElement;i++){a=a.parentElement;if(a.querySelector('img'))break;}if(a&&a!==document.body&&!seen.has(a)){seen.add(a);} } });cards=Array.from(seen);}
+cards.forEach(function(c){if(!c.querySelector('.jr-pay')&&/€/.test(c.textContent))c.insertAdjacentHTML('beforeend',html);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();setTimeout(add,800);})();
+</script>
 </body>
 </html>
